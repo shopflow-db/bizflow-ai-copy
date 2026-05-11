@@ -1,0 +1,51 @@
+{
+  "name": "Booking",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string",
+      "description": "Name of the customer"
+    },
+    "customer_email": {
+      "type": "string",
+      "description": "Email of the customer"
+    },
+    "customer_phone": {
+      "type": "string",
+      "description": "Phone of the customer"
+    },
+    "service": {
+      "type": "string",
+      "description": "Service requested"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Requested date"
+    },
+    "time": {
+      "type": "string",
+      "description": "Requested time slot"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "declined",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "customer_name",
+    "service",
+    "date"
+  ]
+}

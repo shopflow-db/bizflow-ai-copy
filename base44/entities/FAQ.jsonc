@@ -1,0 +1,27 @@
+{
+  "name": "FAQ",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "description": "The frequently asked question"
+    },
+    "answer": {
+      "type": "string",
+      "description": "The answer to the question"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category of the FAQ"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this FAQ is active"
+    }
+  },
+  "required": [
+    "question",
+    "answer"
+  ]
+}

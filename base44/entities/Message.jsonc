@@ -1,0 +1,40 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "from_name": {
+      "type": "string",
+      "description": "Sender name"
+    },
+    "from_email": {
+      "type": "string",
+      "description": "Sender email"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Message subject"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message content"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unread",
+        "read",
+        "replied",
+        "archived"
+      ],
+      "default": "unread"
+    },
+    "reply": {
+      "type": "string",
+      "description": "Reply sent to the message"
+    }
+  },
+  "required": [
+    "from_name",
+    "body"
+  ]
+}
