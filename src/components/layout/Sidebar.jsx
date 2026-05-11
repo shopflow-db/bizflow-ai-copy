@@ -1,20 +1,45 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  LayoutDashboard, Users, UserPlus, CalendarCheck, 
-  MessageSquare, Bot, Settings, X, Zap
+import {
+  LayoutDashboard, Users, UserPlus, CalendarCheck,
+  MessageSquare, Bot, Settings, X, Zap, Phone,
+  GitBranch, Brain, ChevronRight, Sparkles
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 
-const navItems = [
-  { path: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/leads', label: 'Leads', icon: UserPlus },
-  { path: '/customers', label: 'Customers', icon: Users },
-  { path: '/bookings', label: 'Bookings', icon: CalendarCheck },
-  { path: '/messages', label: 'Messages', icon: MessageSquare },
-  { path: '/ai-assistant', label: 'AI Assistant', icon: Bot },
-  { path: '/settings', label: 'Settings', icon: Settings },
+const navSections = [
+  {
+    label: 'Core',
+    items: [
+      { path: '/', label: 'Command Center', icon: LayoutDashboard },
+      { path: '/ai-agent', label: 'AI Agent', icon: Bot, badge: 'LIVE' },
+    ]
+  },
+  {
+    label: 'Operations',
+    items: [
+      { path: '/leads', label: 'Lead Intelligence', icon: UserPlus },
+      { path: '/customers', label: 'Customers', icon: Users },
+      { path: '/bookings', label: 'Smart Bookings', icon: CalendarCheck },
+      { path: '/voice-calls', label: 'Voice & Calls', icon: Phone },
+    ]
+  },
+  {
+    label: 'Intelligence',
+    items: [
+      { path: '/messages', label: 'Messages', icon: MessageSquare },
+      { path: '/automation', label: 'Automation Engine', icon: GitBranch },
+      { path: '/memory', label: 'Customer Memory', icon: Brain },
+    ]
+  },
+  {
+    label: 'System',
+    items: [
+      { path: '/settings', label: 'Settings', icon: Settings },
+    ]
+  }
 ];
 
 export default function Sidebar({ open, onClose }) {
@@ -23,52 +48,80 @@ export default function Sidebar({ open, onClose }) {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={onClose} />
+        <div className="fixed inset-0 bg-black/60 z-40 lg:hidden backdrop-blur-sm" onClick={onClose} />
       )}
       <aside className={cn(
-        "fixed top-0 left-0 z-50 h-full w-64 bg-card border-r border-border flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto",
+        "fixed top-0 left-0 z-50 h-full w-64 flex flex-col transition-transform duration-300 ease-out lg:translate-x-0 lg:static lg:z-auto",
+        "bg-sidebar border-r border-sidebar-border",
         open ? "translate-x-0" : "-translate-x-full"
       )}>
-        <div className="p-6 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center">
-              <Zap className="h-5 w-5 text-primary-foreground" />
+        {/* Logo */}
+        <div className="px-5 py-5 flex items-center justify-between border-b border-sidebar-border">
+          <Link to="/" className="flex items-center gap-3">
+            <div className="relative">
+              <div className="h-9 w-9 rounded-xl gradient-primary flex items-center justify-center glow-sm">
+                <Zap className="h-5 w-5 text-white" />
+              </div>
+              <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-success border-2 border-sidebar" />
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight">AutoFlow</h1>
-              <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Business AI</p>
+              <h1 className="text-sm font-bold text-sidebar-foreground tracking-tight">NexusAI</h1>
+              <p className="text-[10px] text-sidebar-foreground/40 font-medium uppercase tracking-widest">Business OS</p>
             </div>
           </Link>
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={onClose}>
-            <X className="h-5 w-5" />
+          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7 text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent" onClick={onClose}>
+            <X className="h-4 w-4" />
           </Button>
         </div>
 
-        <nav className="flex-1 px-3 space-y-1">
-          {navItems.map((item) => {
-            const isActive = location.pathname === item.path;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={onClose}
-                className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
-                  isActive
-                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                )}
-              >
-                <item.icon className="h-4.5 w-4.5" />
-                {item.label}
-              </Link>
-            );
-          })}
+        {/* Nav */}
+        <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto scrollbar-thin">
+          {navSections.map((section) => (
+            <div key={section.label}>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-sidebar-foreground/30 px-2 mb-2">{section.label}</p>
+              <div className="space-y-0.5">
+                {section.items.map((item) => {
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={onClose}
+                      className={cn(
+                        "group flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150",
+                        isActive
+                          ? "bg-sidebar-primary/20 text-sidebar-primary"
+                          : "text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent"
+                      )}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <item.icon className={cn("h-4 w-4 transition-colors", isActive ? "text-sidebar-primary" : "")} />
+                        {item.label}
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {item.badge && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-success/20 text-success tracking-wider">{item.badge}</span>
+                        )}
+                        {isActive && <ChevronRight className="h-3 w-3 text-sidebar-primary" />}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
-        <div className="p-4 m-3 rounded-xl bg-primary/5 border border-primary/10">
-          <p className="text-xs font-semibold text-foreground">Need help?</p>
-          <p className="text-[11px] text-muted-foreground mt-1">Check our docs or contact support.</p>
+        {/* Footer status */}
+        <div className="p-3 border-t border-sidebar-border">
+          <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-sidebar-accent">
+            <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-medium text-sidebar-foreground">AI Agent Online</p>
+              <p className="text-[10px] text-sidebar-foreground/40">Monitoring 24/7</p>
+            </div>
+            <Sparkles className="h-3.5 w-3.5 text-sidebar-primary" />
+          </div>
         </div>
       </aside>
     </>

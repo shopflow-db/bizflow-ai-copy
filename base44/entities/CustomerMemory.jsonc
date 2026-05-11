@@ -1,0 +1,57 @@
+{
+  "name": "CustomerMemory",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "customer_phone": {
+      "type": "string"
+    },
+    "preferences": {
+      "type": "string",
+      "description": "Customer preferences and notes"
+    },
+    "interaction_history": {
+      "type": "string",
+      "description": "Summary of all past interactions"
+    },
+    "last_interaction_date": {
+      "type": "string"
+    },
+    "total_interactions": {
+      "type": "number",
+      "default": 0
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "very_positive",
+        "positive",
+        "neutral",
+        "negative",
+        "very_negative"
+      ],
+      "default": "neutral"
+    },
+    "lifetime_value": {
+      "type": "number",
+      "default": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_profile_summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_name"
+  ]
+}

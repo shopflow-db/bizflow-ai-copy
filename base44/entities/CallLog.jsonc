@@ -1,0 +1,84 @@
+{
+  "name": "CallLog",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_phone": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "outbound",
+        "inbound"
+      ],
+      "default": "outbound"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "booking_confirmation",
+        "appointment_reminder",
+        "lead_followup",
+        "rescheduling",
+        "missed_call_followup",
+        "general"
+      ],
+      "default": "general"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "in_progress",
+        "completed",
+        "failed",
+        "no_answer"
+      ],
+      "default": "scheduled"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "transcript": {
+      "type": "string"
+    },
+    "ai_summary": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "rescheduled",
+        "cancelled",
+        "no_answer",
+        "follow_up_needed",
+        "converted"
+      ],
+      "default": "follow_up_needed"
+    },
+    "scheduled_at": {
+      "type": "string"
+    },
+    "completed_at": {
+      "type": "string"
+    },
+    "booking_id": {
+      "type": "string"
+    },
+    "lead_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_name",
+    "customer_phone"
+  ]
+}

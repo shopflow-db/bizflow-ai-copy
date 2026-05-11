@@ -1,0 +1,58 @@
+{
+  "name": "AutomationRule",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "new_lead",
+        "booking_created",
+        "booking_missed",
+        "no_response_24h",
+        "no_response_48h",
+        "lead_cold",
+        "booking_tomorrow",
+        "payment_overdue"
+      ],
+      "default": "new_lead"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "send_email",
+        "schedule_call",
+        "send_message",
+        "update_lead_status",
+        "create_followup_task",
+        "send_reminder"
+      ],
+      "default": "send_email"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "delay_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "message_template": {
+      "type": "string"
+    },
+    "times_triggered": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "trigger",
+    "action"
+  ]
+}

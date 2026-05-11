@@ -1,0 +1,65 @@
+{
+  "name": "AIInteraction",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "chat",
+        "voice",
+        "email",
+        "sms",
+        "web_form"
+      ],
+      "default": "chat"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Array of message objects {role, content, timestamp}"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "resolved",
+        "escalated",
+        "abandoned"
+      ],
+      "default": "active"
+    },
+    "intent": {
+      "type": "string",
+      "description": "Detected customer intent"
+    },
+    "resolution": {
+      "type": "string"
+    },
+    "satisfaction_score": {
+      "type": "number"
+    },
+    "ai_handled": {
+      "type": "boolean",
+      "default": true
+    },
+    "escalated_to_human": {
+      "type": "boolean",
+      "default": false
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "channel"
+  ]
+}
