@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Users, UserPlus, CalendarCheck,
   MessageSquare, Bot, Settings, X, Zap, Phone,
-  GitBranch, Brain, ChevronRight, Sparkles, Activity, Calendar
+  GitBranch, Brain, ChevronRight, Sparkles, Activity, Calendar, BarChart2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -30,6 +30,7 @@ const navSections = [
   {
     label: 'Intelligence',
     items: [
+      { path: '/analytics', label: 'Revenue Analytics', icon: BarChart2 },
       { path: '/ai-agent', label: 'AI Agent Chat', icon: Bot },
       { path: '/automation', label: 'Automation Engine', icon: GitBranch },
       { path: '/memory', label: 'Customer Memory', icon: Brain },

@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   UserPlus, Users, CalendarCheck, MessageSquare, Phone,
   Bot, TrendingUp, Zap, ArrowRight, Activity,
-  CheckCircle, Clock, AlertCircle, Sparkles, Target, BarChart2
+  CheckCircle, Clock, AlertCircle, Sparkles, Target, BarChart2, DollarSign, Mic
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { format, isToday, isTomorrow, formatDistanceToNow } from 'date-fns';
@@ -14,6 +14,7 @@ import {
   ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar
 } from 'recharts';
 import StatusBadge from '@/components/shared/StatusBadge';
+import AIRecommendations from '@/components/dashboard/AIRecommendations';
 import { cn } from '@/lib/utils';
 
 const MetricCard = ({ title, value, sub, icon: Icon, color, trend, to }) => (
@@ -219,6 +220,14 @@ export default function Dashboard() {
         </Card>
       </div>
 
+      {/* Voice Calls + Revenue quick stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <MetricCard to="/voice-calls" title="AI Calls Made" value={calls.length} sub={`${calls.filter(c=>c.status==='completed').length} completed`} icon={Phone} color="purple" trend="Voice automation active" />
+        <MetricCard to="/analytics" title="Est. Revenue" value={`$${(bookings.filter(b=>b.status==='completed').length * 150).toLocaleString()}`} sub="From completed bookings" icon={DollarSign} color="success" trend="View full analytics" />
+        <MetricCard to="/voice-calls" title="Voice Bookings" value={calls.filter(c=>c.purpose==='booking_confirmation').length} sub="Via AI voice system" icon={Mic} color="primary" />
+        <MetricCard to="/activity-log" title="Automations" value={activeRules} sub="Active workflow rules" icon={Zap} color="warning" trend={`${activityLogs.filter(l=>l.action_type==='automation_triggered').length} triggers today`} />
+      </div>
+
       {/* Bottom row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* AI Activity Feed */}
@@ -263,6 +272,12 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
+        {/* AI Recommendations */}
+        <AIRecommendations leads={leads} bookings={bookings} customers={customers} calls={calls} />
+      </div>
+
+      {/* Row 3: Upcoming bookings */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Upcoming Bookings */}
         <Card className="border-border/60">
           <CardHeader className="pb-2">
@@ -301,6 +316,57 @@ export default function Dashboard() {
                   </div>
                 );
               })
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Voice Call Quick Access */}
+        <Card className="border-border/60">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                <Phone className="h-4 w-4 text-primary" /> AI Voice System
+              </CardTitle>
+              <Link to="/voice-calls" className="text-xs text-primary font-medium flex items-center gap-0.5 hover:underline">
+                View all <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { label: 'Total Calls', value: calls.length, color: 'text-primary' },
+                { label: 'Completed', value: calls.filter(c => c.status === 'completed').length, color: 'text-success' },
+                { label: 'No Answer', value: calls.filter(c => c.status === 'no_answer').length, color: 'text-warning' },
+                { label: 'Success Rate', value: calls.length > 0 ? `${Math.round((calls.filter(c=>c.status==='completed').length/calls.length)*100)}%` : '0%', color: 'text-violet-500' },
+              ].map(s => (
+                <div key={s.label} className="p-2.5 rounded-lg bg-muted/50 text-center">
+                  <p className={`text-lg font-bold ${s.color}`}>{s.value}</p>
+                  <p className="text-[10px] text-muted-foreground">{s.label}</p>
+                </div>
+              ))}
+            </div>
+            <Link to="/voice-calls">
+              <div className="flex items-center gap-2 p-3 rounded-lg border border-dashed border-border/60 hover:border-primary/40 hover:bg-primary/3 transition-all cursor-pointer">
+                <Mic className="h-4 w-4 text-success" />
+                <div className="flex-1">
+                  <p className="text-xs font-medium">Voice-to-Booking</p>
+                  <p className="text-[10px] text-muted-foreground">Natural voice → instant appointment</p>
+                </div>
+                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+              </div>
+            </Link>
+            {calls.slice(0, 3).map(c => (
+              <div key={c.id} className="flex items-center gap-2.5 text-xs">
+                <Phone className={cn("h-3 w-3 shrink-0", c.status === 'completed' ? 'text-success' : 'text-muted-foreground')} />
+                <span className="font-medium truncate flex-1">{c.customer_name}</span>
+                <span className="text-muted-foreground capitalize">{c.purpose?.replace(/_/g, ' ')}</span>
+              </div>
+            ))}
+            {calls.length === 0 && (
+              <div className="text-center py-4">
+                <p className="text-xs text-muted-foreground">No calls yet — go to Voice & Calls to get started</p>
+              </div>
             )}
           </CardContent>
         </Card>

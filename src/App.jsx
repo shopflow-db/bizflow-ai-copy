@@ -21,6 +21,7 @@ import ActivityLog from './pages/ActivityLog';
 import VoiceCalls from './pages/VoiceCalls';
 import Automation from './pages/Automation';
 import CustomerMemoryPage from './pages/CustomerMemoryPage';
+import RevenueAnalytics from './pages/RevenueAnalytics';
 import Settings from './pages/Settings';
 import EmbedLeadForm from './pages/EmbedLeadForm';
 
@@ -60,6 +61,7 @@ const AuthenticatedApp = () => {
         <Route path="/messages" element={<Messages />} />
         <Route path="/automation" element={<Automation />} />
         <Route path="/memory" element={<CustomerMemoryPage />} />
+        <Route path="/analytics" element={<RevenueAnalytics />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="/embed/lead-form" element={<EmbedLeadForm />} />
