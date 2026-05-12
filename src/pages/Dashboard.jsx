@@ -5,16 +5,19 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   UserPlus, Users, CalendarCheck, MessageSquare, Phone,
   Bot, TrendingUp, Zap, ArrowRight, Activity,
-  CheckCircle, Clock, AlertCircle, Sparkles, Target, BarChart2, DollarSign, Mic
+  Target, BarChart2, DollarSign, Mic
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { format, isToday, isTomorrow, formatDistanceToNow } from 'date-fns';
+import { format, isToday, isTomorrow } from 'date-fns';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar
 } from 'recharts';
 import StatusBadge from '@/components/shared/StatusBadge';
 import AIRecommendations from '@/components/dashboard/AIRecommendations';
+import AIStatusBar from '@/components/dashboard/AIStatusBar';
+import LiveOperationsPanel from '@/components/dashboard/LiveOperationsPanel';
+import LiveMetrics from '@/components/dashboard/LiveMetrics';
 import { cn } from '@/lib/utils';
 
 const MetricCard = ({ title, value, sub, icon: Icon, color, trend, to }) => (
@@ -85,44 +88,31 @@ export default function Dashboard() {
     { name: 'Lost', value: leads.filter(l => l.status === 'lost').length || 0, fill: '#f87171' },
   ];
 
-  const getActivityIcon = (type) => {
-    const map = {
-      message_sent: MessageSquare, booking_created: CalendarCheck, booking_confirmed: CheckCircle,
-      lead_captured: UserPlus, lead_followup: AlertCircle, lead_converted: TrendingUp,
-      call_made: Phone, reminder_sent: Clock, automation_triggered: Zap,
-    };
-    return map[type] || Zap;
-  };
-
-  const getActivityColor = (type) => {
-    if (type?.includes('booking')) return 'text-success';
-    if (type?.includes('lead')) return 'text-primary';
-    if (type?.includes('call')) return 'text-purple-500';
-    if (type === 'automation_triggered') return 'text-violet-500';
-    return 'text-muted-foreground';
-  };
-
   return (
     <div className="space-y-6 max-w-7xl mx-auto animate-slide-in">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="h-2 w-2 rounded-full bg-success animate-pulse" />
-            <span className="text-xs font-medium text-success uppercase tracking-wider">AI Employee Online</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight">Business Overview</h1>
-          <p className="text-sm text-muted-foreground">
-            {activityLogs.length} AI actions taken · {activeRules} automation rules active · {activeConversations} live conversations
-          </p>
-        </div>
+        <AIStatusBar
+          activityCount={activityLogs.length}
+          activeConversations={activeConversations}
+          activeRules={activeRules}
+        />
         <Link to="/ai-employee">
-          <button className="flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white text-sm font-medium glow-sm hover:glow transition-all">
+          <button className="flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white text-sm font-medium glow-sm hover:glow transition-all shrink-0">
             <Bot className="h-4 w-4" />
             Open AI Employee
           </button>
         </Link>
       </div>
+
+      {/* Live Metrics Bar */}
+      <LiveMetrics
+        activityLogs={activityLogs}
+        automationRules={automationRules}
+        conversations={conversations}
+        bookings={bookings}
+        calls={calls}
+      />
 
       {/* Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -228,51 +218,14 @@ export default function Dashboard() {
         <MetricCard to="/activity-log" title="Automations" value={activeRules} sub="Active workflow rules" icon={Zap} color="warning" trend={`${activityLogs.filter(l=>l.action_type==='automation_triggered').length} triggers today`} />
       </div>
 
-      {/* Bottom row */}
+      {/* Live Operations + AI Recommendations */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {/* AI Activity Feed */}
-        <Card className="border-border/60">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <Zap className="h-4 w-4 text-primary" /> AI Employee Activity
-              </CardTitle>
-              <Link to="/activity-log" className="text-xs text-primary font-medium flex items-center gap-0.5 hover:underline">
-                View all <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </CardHeader>
-          <CardContent>
-            {activityLogs.length === 0 ? (
-              <div className="text-center py-8">
-                <Bot className="h-8 w-8 text-muted-foreground/20 mx-auto mb-2" />
-                <p className="text-xs text-muted-foreground">No AI activity yet — start using the system</p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {activityLogs.slice(0, 6).map((log, i) => {
-                  const Icon = getActivityIcon(log.action_type);
-                  return (
-                    <div key={log.id || i} className="flex items-start gap-3">
-                      <div className={cn("h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 bg-muted", getActivityColor(log.action_type))}>
-                        <Icon className="h-3 w-3" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm leading-snug">{log.description}</p>
-                        {log.entity_name && <p className="text-xs text-muted-foreground">{log.entity_name}</p>}
-                      </div>
-                      <span className="text-[10px] text-muted-foreground whitespace-nowrap">
-                        {log.created_date ? formatDistanceToNow(new Date(log.created_date), { addSuffix: true }) : ''}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* AI Recommendations */}
+        <LiveOperationsPanel
+          activityLogs={activityLogs}
+          conversations={conversations}
+          bookings={bookings}
+          calls={calls}
+        />
         <AIRecommendations leads={leads} bookings={bookings} customers={customers} calls={calls} />
       </div>
 
