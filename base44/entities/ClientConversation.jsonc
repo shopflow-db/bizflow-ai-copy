@@ -1,0 +1,64 @@
+{
+  "name": "ClientConversation",
+  "type": "object",
+  "properties": {
+    "client_name": {
+      "type": "string",
+      "description": "Name of the client"
+    },
+    "client_email": {
+      "type": "string",
+      "description": "Email of the client"
+    },
+    "client_phone": {
+      "type": "string",
+      "description": "Phone of the client"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Array of {role, content, timestamp} message objects"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "resolved",
+        "waiting",
+        "escalated"
+      ],
+      "default": "active"
+    },
+    "lead_id": {
+      "type": "string",
+      "description": "Associated lead ID if any"
+    },
+    "booking_id": {
+      "type": "string",
+      "description": "Associated booking ID if any"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "chat",
+        "email",
+        "sms",
+        "web_form"
+      ],
+      "default": "chat"
+    },
+    "last_message_at": {
+      "type": "string",
+      "description": "Timestamp of last message"
+    },
+    "unread_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "client_name"
+  ]
+}

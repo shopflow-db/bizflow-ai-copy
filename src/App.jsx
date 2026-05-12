@@ -12,8 +12,12 @@ import Dashboard from './pages/Dashboard';
 import Leads from './pages/Leads';
 import Customers from './pages/Customers';
 import Bookings from './pages/Bookings';
+import BookingCalendar from './pages/BookingCalendar';
 import Messages from './pages/Messages';
 import AIAgent from './pages/AIAgent';
+import AIEmployee from './pages/AIEmployee';
+import ActivityLog from './pages/ActivityLog';
+
 import VoiceCalls from './pages/VoiceCalls';
 import Automation from './pages/Automation';
 import CustomerMemoryPage from './pages/CustomerMemoryPage';
@@ -45,10 +49,13 @@ const AuthenticatedApp = () => {
     <Routes>
       <Route element={<AppLayout />}>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/ai-employee" element={<AIEmployee />} />
+        <Route path="/activity-log" element={<ActivityLog />} />
         <Route path="/ai-agent" element={<AIAgent />} />
         <Route path="/leads" element={<Leads />} />
         <Route path="/customers" element={<Customers />} />
         <Route path="/bookings" element={<Bookings />} />
+        <Route path="/booking-calendar" element={<BookingCalendar />} />
         <Route path="/voice-calls" element={<VoiceCalls />} />
         <Route path="/messages" element={<Messages />} />
         <Route path="/automation" element={<Automation />} />

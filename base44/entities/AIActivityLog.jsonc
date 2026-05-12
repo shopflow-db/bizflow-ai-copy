@@ -1,0 +1,65 @@
+{
+  "name": "AIActivityLog",
+  "type": "object",
+  "properties": {
+    "action_type": {
+      "type": "string",
+      "enum": [
+        "message_sent",
+        "booking_created",
+        "booking_confirmed",
+        "booking_cancelled",
+        "lead_captured",
+        "lead_followup",
+        "lead_converted",
+        "call_made",
+        "reminder_sent",
+        "client_responded",
+        "slot_suggested",
+        "automation_triggered"
+      ],
+      "description": "Type of AI action taken"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of what the AI did"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "lead",
+        "booking",
+        "customer",
+        "message",
+        "call"
+      ],
+      "description": "What entity this action relates to"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID of the related entity"
+    },
+    "entity_name": {
+      "type": "string",
+      "description": "Name of the person involved"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "success",
+        "pending",
+        "failed",
+        "no_response"
+      ],
+      "default": "success"
+    },
+    "metadata": {
+      "type": "string",
+      "description": "Extra context as JSON string"
+    }
+  },
+  "required": [
+    "action_type",
+    "description"
+  ]
+}

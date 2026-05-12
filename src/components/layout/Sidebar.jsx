@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Users, UserPlus, CalendarCheck,
   MessageSquare, Bot, Settings, X, Zap, Phone,
-  GitBranch, Brain, ChevronRight, Sparkles
+  GitBranch, Brain, ChevronRight, Sparkles, Activity, Calendar
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 
 const navSections = [
   {
-    label: 'Core',
+    label: 'AI Employee',
     items: [
       { path: '/', label: 'Command Center', icon: LayoutDashboard },
-      { path: '/ai-agent', label: 'AI Agent', icon: Bot, badge: 'LIVE' },
+      { path: '/ai-employee', label: 'Client Comm Hub', icon: MessageSquare, badge: 'LIVE' },
+      { path: '/activity-log', label: 'Task Execution Log', icon: Activity },
     ]
   },
   {
@@ -23,13 +23,14 @@ const navSections = [
       { path: '/leads', label: 'Lead Intelligence', icon: UserPlus },
       { path: '/customers', label: 'Customers', icon: Users },
       { path: '/bookings', label: 'Smart Bookings', icon: CalendarCheck },
+      { path: '/booking-calendar', label: 'Booking Calendar', icon: Calendar },
       { path: '/voice-calls', label: 'Voice & Calls', icon: Phone },
     ]
   },
   {
     label: 'Intelligence',
     items: [
-      { path: '/messages', label: 'Messages', icon: MessageSquare },
+      { path: '/ai-agent', label: 'AI Agent Chat', icon: Bot },
       { path: '/automation', label: 'Automation Engine', icon: GitBranch },
       { path: '/memory', label: 'Customer Memory', icon: Brain },
     ]
@@ -66,7 +67,7 @@ export default function Sidebar({ open, onClose }) {
             </div>
             <div>
               <h1 className="text-sm font-bold text-sidebar-foreground tracking-tight">NexusAI</h1>
-              <p className="text-[10px] text-sidebar-foreground/40 font-medium uppercase tracking-widest">Business OS</p>
+              <p className="text-[10px] text-sidebar-foreground/40 font-medium uppercase tracking-widest">AI Employee OS</p>
             </div>
           </Link>
           <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7 text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent" onClick={onClose}>
@@ -117,8 +118,8 @@ export default function Sidebar({ open, onClose }) {
           <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-sidebar-accent">
             <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-sidebar-foreground">AI Agent Online</p>
-              <p className="text-[10px] text-sidebar-foreground/40">Monitoring 24/7</p>
+              <p className="text-xs font-medium text-sidebar-foreground">AI Employee Active</p>
+              <p className="text-[10px] text-sidebar-foreground/40">Handling clients 24/7</p>
             </div>
             <Sparkles className="h-3.5 w-3.5 text-sidebar-primary" />
           </div>
