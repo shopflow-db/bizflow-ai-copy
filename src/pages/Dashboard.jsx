@@ -15,6 +15,7 @@ import {
 } from 'recharts';
 import StatusBadge from '@/components/shared/StatusBadge';
 import AIRecommendations from '@/components/dashboard/AIRecommendations';
+import JarvisPanel from '@/components/dashboard/JarvisPanel';
 import AIStatusBar from '@/components/dashboard/AIStatusBar';
 import LiveOperationsPanel from '@/components/dashboard/LiveOperationsPanel';
 import LiveMetrics from '@/components/dashboard/LiveMetrics';
@@ -243,6 +244,15 @@ export default function Dashboard() {
         <MetricCard to="/voice-calls" title="Voice Bookings" value={calls.filter(c=>c.purpose==='booking_confirmation').length} sub="Via AI voice system" icon={Mic} color="primary" />
         <MetricCard to="/activity-log" title="Automations" value={activeRules} sub="Active workflow rules" icon={Zap} color="warning" trend={`${activityLogs.filter(l=>l.action_type==='automation_triggered').length} triggers today`} />
       </div>
+
+      {/* JARVIS Intelligence Panel */}
+      <JarvisPanel
+        leads={leads}
+        bookings={bookings}
+        customers={customers}
+        calls={calls}
+        activityLogs={activityLogs}
+      />
 
       {/* Live Operations + AI Recommendations */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
