@@ -91,20 +91,25 @@ export default function LiveMetrics({ activityLogs = [], automationRules = [], c
   return (
     <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
       {metrics.map(m => (
-        <div key={m.label} className="relative rounded-xl border border-border/50 bg-card p-3 text-center overflow-hidden group hover:border-primary/30 transition-colors">
+        <div key={m.label} className={cn(
+          "relative rounded-2xl border border-border/40 bg-card/60 backdrop-blur-sm p-3.5 text-center overflow-hidden",
+          "group hover:border-border/70 hover:shadow-lg transition-all duration-300 cursor-default"
+        )}>
+          {/* Subtle top gradient accent */}
+          <div className={cn("absolute top-0 left-0 right-0 h-0.5 rounded-t-2xl opacity-60", m.bg)} />
           {m.live && (
-            <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5">
+            <span className="absolute top-2 right-2 h-1.5 w-1.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-400" />
             </span>
           )}
-          <div className={cn("h-7 w-7 rounded-lg mx-auto mb-1.5 flex items-center justify-center", m.bg)}>
-            <m.icon className={cn("h-3.5 w-3.5", m.color)} />
+          <div className={cn("h-8 w-8 rounded-xl mx-auto mb-2 flex items-center justify-center shadow-inner", m.bg)}>
+            <m.icon className={cn("h-4 w-4", m.color)} />
           </div>
-          <p className="text-base font-bold tracking-tight">
+          <p className="text-lg font-black tracking-tight">
             {m.prefix || ''}<AnimatedNumber value={typeof m.value === 'number' ? m.value : 0} />{m.suffix || ''}
           </p>
-          <p className="text-[10px] text-muted-foreground mt-0.5 leading-tight">{m.label}</p>
+          <p className="text-[10px] text-muted-foreground mt-0.5 leading-tight font-medium uppercase tracking-wide">{m.label}</p>
         </div>
       ))}
     </div>

@@ -106,38 +106,41 @@ export default function LiveOperationsPanel({ activityLogs = [], conversations =
   const completedCalls = calls.filter(c => c.status === 'completed').length;
 
   return (
-    <Card className="border-border/60 relative overflow-hidden">
-      {/* Subtle animated background */}
+    <Card className="border-border/40 bg-card/60 backdrop-blur-sm relative overflow-hidden">
+      {/* Animated ambient glow */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-primary/3 rounded-full blur-3xl animate-pulse-slow" />
+        <div className="absolute top-0 right-0 w-56 h-56 bg-primary/5 rounded-full blur-3xl animate-pulse-slow" />
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-violet-500/5 rounded-full blur-2xl animate-pulse-slow" />
       </div>
 
       <CardHeader className="pb-3 relative">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-semibold flex items-center gap-2">
+          <CardTitle className="text-sm font-bold flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
-            <Activity className="h-4 w-4 text-primary" />
-            AI Employee Live Operations
+            <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center">
+              <Activity className="h-3.5 w-3.5 text-primary" />
+            </div>
+            AI Live Operations
           </CardTitle>
-          <Link to="/activity-log" className="text-xs text-primary font-medium flex items-center gap-0.5 hover:underline">
-            Full log <ArrowRight className="h-3 w-3" />
+          <Link to="/activity-log" className="text-[11px] text-primary font-semibold flex items-center gap-0.5 bg-primary/8 px-2.5 py-1 rounded-full hover:opacity-80 transition-opacity">
+            Full log <ArrowRight className="h-3 w-3 ml-0.5" />
           </Link>
         </div>
 
         {/* Quick ops stats */}
         <div className="grid grid-cols-3 gap-2 mt-3">
           {[
-            { label: 'Active Convos', value: activeConvos, icon: MessageSquare, color: 'text-blue-400' },
-            { label: 'Pending Books', value: pendingBookings, icon: CalendarCheck, color: 'text-yellow-400' },
-            { label: 'Calls Done', value: completedCalls, icon: Phone, color: 'text-pink-400' },
+            { label: 'Active Convos', value: activeConvos, icon: MessageSquare, color: 'text-blue-400', bg: 'bg-blue-500/10' },
+            { label: 'Pending Books', value: pendingBookings, icon: CalendarCheck, color: 'text-amber-400', bg: 'bg-amber-500/10' },
+            { label: 'Calls Done', value: completedCalls, icon: Phone, color: 'text-pink-400', bg: 'bg-pink-500/10' },
           ].map(s => (
-            <div key={s.label} className="bg-muted/60 rounded-lg p-2 text-center">
-              <s.icon className={cn("h-3.5 w-3.5 mx-auto mb-0.5", s.color)} />
-              <p className="text-sm font-bold">{s.value}</p>
-              <p className="text-[9px] text-muted-foreground leading-tight">{s.label}</p>
+            <div key={s.label} className={cn("rounded-xl p-2.5 text-center border border-border/30", s.bg)}>
+              <s.icon className={cn("h-3.5 w-3.5 mx-auto mb-1", s.color)} />
+              <p className="text-base font-black">{s.value}</p>
+              <p className="text-[9px] text-muted-foreground leading-tight font-medium uppercase tracking-wide">{s.label}</p>
             </div>
           ))}
         </div>
@@ -146,11 +149,11 @@ export default function LiveOperationsPanel({ activityLogs = [], conversations =
       <CardContent className="relative space-y-1 max-h-72 overflow-y-auto scrollbar-thin" ref={feedRef}>
         {/* Processing indicator */}
         {isProcessing && (
-          <div className="flex items-center gap-2.5 p-2 rounded-lg bg-primary/5 border border-primary/20 mb-2 animate-fade-in">
-            <div className="h-6 w-6 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
-              <Bot className="h-3 w-3 text-primary" />
+          <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-primary/8 border border-primary/20 mb-2 animate-fade-in">
+            <div className="h-7 w-7 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
+              <Bot className="h-3.5 w-3.5 text-primary" />
             </div>
-            <p className="text-xs text-primary font-medium flex items-center">
+            <p className="text-xs text-primary font-semibold flex items-center">
               AI is working
               <ThinkingDots />
             </p>
@@ -158,8 +161,8 @@ export default function LiveOperationsPanel({ activityLogs = [], conversations =
         )}
 
         {feed.length === 0 ? (
-          <div className="text-center py-8">
-            <Bot className="h-8 w-8 text-muted-foreground/20 mx-auto mb-2" />
+          <div className="text-center py-10">
+            <Bot className="h-9 w-9 text-muted-foreground/15 mx-auto mb-2" />
             <p className="text-xs text-muted-foreground">AI Employee is initializing…</p>
           </div>
         ) : (
@@ -169,17 +172,19 @@ export default function LiveOperationsPanel({ activityLogs = [], conversations =
               <div
                 key={item.id}
                 className={cn(
-                  "flex items-start gap-2.5 p-2 rounded-lg transition-all",
-                  i === 0 && !item.real ? "bg-muted/70 animate-fade-in" : "hover:bg-muted/40"
+                  "flex items-start gap-3 p-2.5 rounded-xl transition-all duration-200",
+                  i === 0 && !item.real
+                    ? "bg-muted/60 border border-border/40 animate-fade-in"
+                    : "hover:bg-muted/40 border border-transparent"
                 )}
               >
-                <div className={cn("h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5", getBg(item))}>
-                  <Icon className={cn("h-3 w-3", getColor(item))} />
+                <div className={cn("h-7 w-7 rounded-xl flex items-center justify-center shrink-0 mt-0.5", getBg(item))}>
+                  <Icon className={cn("h-3.5 w-3.5", getColor(item))} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs leading-snug">{item.text}</p>
+                  <p className="text-xs leading-snug font-medium">{item.text}</p>
                 </div>
-                <span className="text-[10px] text-muted-foreground whitespace-nowrap">
+                <span className="text-[10px] text-muted-foreground whitespace-nowrap mt-0.5">
                   {item.time ? formatDistanceToNow(item.time, { addSuffix: true }) : ''}
                 </span>
               </div>

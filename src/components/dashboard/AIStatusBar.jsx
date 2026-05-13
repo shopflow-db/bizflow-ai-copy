@@ -40,28 +40,28 @@ export default function AIStatusBar({ activityCount = 0, activeConversations = 0
   const Icon = status.icon;
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div>
-        <div className="flex items-center gap-2 mb-1">
-          {/* Animated pulse dot */}
-          <span className="relative flex h-2.5 w-2.5">
-            <span className={cn("animate-ping absolute inline-flex h-full w-full rounded-full opacity-75", status.pulse)} />
-            <span className={cn("relative inline-flex rounded-full h-2.5 w-2.5", status.pulse)} />
-          </span>
-          <span className={cn(
-            "text-xs font-semibold uppercase tracking-wider transition-all duration-300",
-            status.color,
-            visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
-          )}>
-            <Icon className="inline h-3 w-3 mr-1" />
-            {status.label}
-          </span>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight">Business Overview</h1>
-        <p className="text-sm text-muted-foreground">
-          {activityCount} AI actions · {activeRules} automations · {activeConversations} live conversations
-        </p>
+    <div className="flex flex-col gap-1.5">
+      {/* Status pill */}
+      <div className={cn(
+        "inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border transition-all duration-500",
+        "bg-card/80 backdrop-blur-sm border-border/50",
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
+      )}>
+        <span className="relative flex h-2 w-2">
+          <span className={cn("animate-ping absolute inline-flex h-full w-full rounded-full opacity-75", status.pulse)} />
+          <span className={cn("relative inline-flex rounded-full h-2 w-2", status.pulse)} />
+        </span>
+        <Icon className={cn("h-3 w-3", status.color)} />
+        <span className={cn("text-[11px] font-semibold uppercase tracking-widest", status.color)}>
+          {status.label}
+        </span>
       </div>
+      <h1 className="text-2xl font-black tracking-tight">Business Overview</h1>
+      <p className="text-sm text-muted-foreground">
+        <span className="text-foreground font-semibold">{activityCount}</span> AI actions ·{' '}
+        <span className="text-foreground font-semibold">{activeRules}</span> automations ·{' '}
+        <span className="text-foreground font-semibold">{activeConversations}</span> live conversations
+      </p>
     </div>
   );
 }
