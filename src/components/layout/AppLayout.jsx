@@ -5,29 +5,41 @@ import TopBar from './TopBar';
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('nexus-theme');
+    const saved = localStorage.getItem('bizflow-theme');
     if (saved) return saved === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return true; // dark mode first
   });
 
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('nexus-theme', 'dark');
+      localStorage.setItem('bizflow-theme', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('nexus-theme', 'light');
+      localStorage.setItem('bizflow-theme', 'light');
     }
   }, [darkMode]);
 
   return (
-    <div className="flex h-screen overflow-hidden gradient-mesh">
-      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+    <div className="flex h-screen overflow-hidden bg-background">
+      <Sidebar
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        collapsed={sidebarCollapsed}
+        setCollapsed={setSidebarCollapsed}
+      />
       <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-        <TopBar onMenuClick={() => setSidebarOpen(true)} darkMode={darkMode} setDarkMode={setDarkMode} />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 scrollbar-thin">
-          <Outlet />
+        <TopBar
+          onMenuClick={() => setSidebarOpen(true)}
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+        />
+        <main className="flex-1 overflow-y-auto scrollbar-thin">
+          <div className="px-5 py-6 md:px-8 md:py-8 max-w-[1400px] mx-auto">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>
