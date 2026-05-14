@@ -134,16 +134,16 @@ Be specific with numbers. Be direct and actionable. Each insight max 2 sentences
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <BarChart2 className="h-4 w-4 text-primary" />
-            <span className="text-xs font-medium text-primary uppercase tracking-wider">Business Intelligence</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight">Revenue & Analytics</h1>
-          <p className="text-sm text-muted-foreground">AI-powered business performance dashboard</p>
+          <h1 className="text-[22px] font-bold tracking-tight text-foreground">Payments & Analytics</h1>
+          <p className="text-[13px] text-muted-foreground mt-0.5">Revenue overview and business performance</p>
         </div>
-        <Button onClick={generateInsights} disabled={loadingInsights} className="gradient-primary text-white glow-sm">
-          {loadingInsights ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Analyzing...</> : <><Sparkles className="h-4 w-4 mr-2" />Generate AI Insights</>}
-        </Button>
+        <button
+          onClick={generateInsights}
+          disabled={loadingInsights}
+          className="flex items-center gap-2 h-10 px-5 rounded-xl bg-primary text-[13px] font-semibold text-white hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20 disabled:opacity-60"
+        >
+          {loadingInsights ? <><Loader2 className="h-4 w-4 animate-spin" />Analyzing...</> : <><Sparkles className="h-4 w-4" />AI Insights</>}
+        </button>
       </div>
 
       {/* KPI Cards */}
